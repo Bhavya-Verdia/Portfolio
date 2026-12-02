@@ -22,7 +22,7 @@ export default function About() {
               Turning models into <span className="gradient-text">reliable products</span>.
             </h2>
             <p>
-              I&apos;m a final-year Computer Science engineer specializing in AI &amp;
+              I&apos;m a Computer Science graduate specializing in AI &amp;
               Analytics. I love the messy middle between a promising model and a
               dependable system — evaluation, guardrails, latency, and the last-mile
               engineering that makes AI trustworthy.

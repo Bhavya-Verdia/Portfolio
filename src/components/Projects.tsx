@@ -97,20 +97,17 @@ export default function Projects() {
         </Reveal>
 
         <div className={styles.miniGrid}>
-          {moreProjects.map((p, i) => (
-            <Reveal key={p.title} delay={i * 0.06}>
-              <a
-                href={p.github}
-                target="_blank"
-                rel="noreferrer"
-                className={styles.miniCard}
-              >
+          {moreProjects.map((p, i) => {
+            const body = (
+              <>
                 <div className={styles.miniTop}>
                   <h4 className={styles.miniTitle}>{p.title}</h4>
-                  <span className={styles.miniIcon} aria-hidden="true">
-                    <FaGithub size={17} />
-                    <ArrowUpRight size={15} />
-                  </span>
+                  {p.github && (
+                    <span className={styles.miniIcon} aria-hidden="true">
+                      <FaGithub size={17} />
+                      <ArrowUpRight size={15} />
+                    </span>
+                  )}
                 </div>
                 <p className={styles.miniDesc}>{p.description}</p>
                 <div className={styles.tags}>
@@ -120,9 +117,20 @@ export default function Projects() {
                     </span>
                   ))}
                 </div>
-              </a>
-            </Reveal>
-          ))}
+              </>
+            );
+            return (
+              <Reveal key={p.title} delay={i * 0.06}>
+                {p.github ? (
+                  <a href={p.github} target="_blank" rel="noreferrer" className={styles.miniCard}>
+                    {body}
+                  </a>
+                ) : (
+                  <div className={styles.miniCard}>{body}</div>
+                )}
+              </Reveal>
+            );
+          })}
         </div>
       </div>
 

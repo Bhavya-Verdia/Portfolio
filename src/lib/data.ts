@@ -48,10 +48,10 @@ export const timeline: TimelineItem[] = [
     location: "Pune",
     period: "Feb 2026 — May 2026",
     points: [
-      "Contributed to a Smart Sequencing Digital Twin for optimizing production flow, including an LLM-based buffer-monitoring agent (LangGraph + XGBoost) forecasting buffer starvation and overflow across TCF shop blocks with real-time PPC alerts.",
-      "Developed a Vision AI system using YOLO to detect wheel center-cap mismatches across multiple Thar SUV variants.",
-      "Implemented colour validation with OpenCV (LAB colour space) plus a transformer-based LLM decision layer (Qwen AI) to handle edge cases and improve pass/fail accuracy.",
-      "Automated the quality-inspection workflow, achieving 97% detection accuracy and reducing manual validation effort.",
+      "Built an LLM-based buffer-monitoring agent (LangGraph + XGBoost) integrated with plant databases to forecast buffer starvation and overflow, issuing real-time PPC alerts ahead of line disruptions.",
+      "Developed a computer-vision system using YOLO and OpenCV (LAB colour space) to detect part mismatches across Thar SUV variants, tuned for real-world edge cases.",
+      "Automated the wheel center-cap quality-inspection workflow end to end, achieving 97% detection accuracy and cutting manual validation effort on the line.",
+      "Contributed to the Smart Sequencing Digital Twin production-flow system by testing and validating it against real production scenarios, helping ensure reliability across TCF shop blocks.",
     ],
   },
   {
@@ -60,9 +60,8 @@ export const timeline: TimelineItem[] = [
     org: "MIT ADT University",
     location: "Pune",
     period: "2022 — 2026",
-    current: true,
     points: [
-      "Final-year student focused on production AI: LLM agents, RAG pipelines, and Vision AI.",
+      "Graduated with a focus on production AI: LLM agents, RAG pipelines, and computer vision.",
       "Strong foundations in DSA, OOP, DBMS, machine learning, and system design.",
     ],
   },
@@ -98,7 +97,7 @@ export const projects: Project[] = [
       "RAG over Ayurvedic knowledge bases with drug–herb interaction checks",
       "LangGraph multi-agent system with 4 specialized agents + health chatbot",
     ],
-    tags: ["Python", "FastAPI", "LangGraph", "ChromaDB", "Azure AI Foundry", "React"],
+    tags: ["Python", "FastAPI", "LangGraph", "ChromaDB", "Azure AI Foundry", "React", "GCP"],
     links: { github: "https://github.com/Bhavya-Verdia/Ayura-Ai", live: "https://ayuraai.in" },
   },
   {
@@ -117,7 +116,7 @@ export const projects: Project[] = [
       "Multi-LLM ATS résumé feedback (Azure OpenAI + Gemini)",
       "ReAct career-coach agent + adaptive mock interviews with real-time evaluation",
     ],
-    tags: ["React", "FastAPI", "Scikit-learn", "LangChain", "Azure OpenAI"],
+    tags: ["React", "FastAPI", "Scikit-learn", "LangChain", "ChromaDB", "GCP"],
     links: { github: "https://github.com/Bhavya-Verdia/Placify-MP", live: "https://www.placifyai.dev" },
   },
 ];
@@ -126,7 +125,7 @@ export type MiniProject = {
   title: string;
   description: string;
   tags: string[];
-  github: string;
+  github?: string;
 };
 
 /** Compact cards shown under the featured case studies. */
@@ -137,6 +136,31 @@ export const moreProjects: MiniProject[] = [
       "Fine-tuned AI code assistant — Mistral-7B tuned with QLoRA on 18k Python instructions, served through an Apple MLX inference engine with side-by-side SSE streaming vs the base model and AST syntax validation.",
     tags: ["Python", "QLoRA", "Mistral-7B", "MLX", "FastAPI", "Docker"],
     github: "https://github.com/Bhavya-Verdia/StyleForge",
+  },
+  {
+    title: "Wheel Center-Cap QC",
+    description:
+      "Production computer-vision QC built at Mahindra's Chakan plant — YOLO center-cap detection, an image-quality gate and LAB colour comparison classify each wheel scan as PASS / FAIL / UNCERTAIN, with an LLM layer for edge cases.",
+    tags: ["Python", "YOLO", "OpenCV", "LLM", "FastAPI"],
+    github: "https://github.com/Bhavya-Verdia/mahindra-wheel-qc",
+  },
+  {
+    title: "IncidentIQ",
+    description:
+      "Autonomous DevOps triage agent — ingests error logs, opens an incident, and runs a LangGraph tool-calling agent that pulls runbooks via RAG to investigate and write a root-cause summary, tracked on a live incident timeline UI.",
+    tags: ["Python", "LangGraph", "RAG", "ChromaDB", "FastAPI", "React"],
+  },
+  {
+    title: "Vision-Language Grounding",
+    description:
+      "Grounds natural-language queries to bounding boxes in images, video and live webcam — spaCy phrase parsing, Grounding DINO / Florence-2 proposals and a CLIP re-ranker that cuts false positives on ambiguous queries.",
+    tags: ["PyTorch", "Grounding DINO", "CLIP", "FastAPI", "Gradio", "Docker"],
+  },
+  {
+    title: "Multi-Document Contract Analysis",
+    description:
+      "Cross-document reconciliation over related agreements (MSAs, SOWs, amendments, NDAs) — an agent that spots conflicting clauses and works out which one governs, backed by an LLM-judged eval suite.",
+    tags: ["Python", "Azure OpenAI", "FastAPI", "Celery", "React", "Evals"],
   },
 ];
 
@@ -155,19 +179,19 @@ export type SkillGroup = { title: string; skills: string[] };
 export const skillGroups: SkillGroup[] = [
   {
     title: "AI & Machine Learning",
-    skills: ["PyTorch", "Scikit-learn", "YOLO", "OpenCV", "NLP", "Generative AI"],
+    skills: ["PyTorch", "TensorFlow", "Scikit-learn", "XGBoost", "YOLO", "OpenCV", "NLP", "Generative AI", "Pandas", "NumPy"],
   },
   {
-    title: "LLM & Orchestration",
-    skills: ["LangChain", "LangGraph", "RAG", "Azure AI Foundry", "OpenAI APIs"],
+    title: "Agentic AI & LLM Orchestration",
+    skills: ["LangChain", "LangGraph", "Multi-Agent Orchestration", "RAG", "OpenAI APIs", "HuggingFace", "Azure AI Foundry"],
   },
   {
-    title: "Backend & Data",
-    skills: ["Python", "Java", "FastAPI", "Flask", "REST APIs", "MySQL", "MongoDB", "ChromaDB"],
+    title: "Full-Stack & Databases",
+    skills: ["React", "HTML", "CSS", "FastAPI", "Flask", "REST APIs", "SQL", "MongoDB", "ChromaDB"],
   },
   {
-    title: "Tools & Fundamentals",
-    skills: ["Git", "Docker", "Pandas", "NumPy", "HuggingFace Transformers", "DSA", "OOP", "DBMS"],
+    title: "Languages, Cloud & Tools",
+    skills: ["Python", "C++", "DSA", "OOP", "GCP", "Microsoft Azure", "Docker", "Git"],
   },
 ];
 
