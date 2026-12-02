@@ -77,41 +77,63 @@ export const viewport: Viewport = {
   initialScale: 1,
 };
 
-const personJsonLd = {
-  "@context": "https://schema.org",
-  "@type": "Person",
-  name: profile.name,
-  url: siteUrl,
-  email: `mailto:${profile.email}`,
-  jobTitle: profile.role,
-  description: profile.summary,
-  address: {
-    "@type": "PostalAddress",
-    addressLocality: "Pune",
-    addressRegion: "Maharashtra",
-    addressCountry: "IN",
-  },
-  alumniOf: {
-    "@type": "CollegeOrUniversity",
-    name: "MIT ADT University",
-  },
-  sameAs: [profile.socials.github, profile.socials.linkedin],
-  knowsAbout: [
-    "Machine Learning",
-    "Computer Vision",
-    "Generative AI",
-    "LLM Agents",
-    "RAG Pipelines",
-    "Python",
-    "Java",
-  ],
-};
+const personId = `${siteUrl}/#person`;
 
-const websiteJsonLd = {
+/**
+ * One JSON-LD graph: a ProfilePage whose main entity is the Person, plus the
+ * WebSite. ProfilePage is the schema Google uses for personal profile sites.
+ */
+const jsonLd = {
   "@context": "https://schema.org",
-  "@type": "WebSite",
-  name: `${profile.name} — ${profile.role}`,
-  url: siteUrl,
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": personId,
+      name: profile.name,
+      givenName: profile.firstName,
+      familyName: profile.name.split(" ").slice(1).join(" "),
+      url: siteUrl,
+      image: `${siteUrl}/opengraph-image`,
+      email: `mailto:${profile.email}`,
+      jobTitle: profile.role,
+      description: profile.summary,
+      address: {
+        "@type": "PostalAddress",
+        addressLocality: "Pune",
+        addressRegion: "Maharashtra",
+        addressCountry: "IN",
+      },
+      alumniOf: {
+        "@type": "CollegeOrUniversity",
+        name: "MIT ADT University",
+      },
+      sameAs: [profile.socials.github, profile.socials.linkedin],
+      knowsAbout: [
+        "Machine Learning",
+        "Computer Vision",
+        "Generative AI",
+        "LLM Agents",
+        "RAG Pipelines",
+        "LangGraph",
+        "Python",
+      ],
+    },
+    {
+      "@type": "ProfilePage",
+      "@id": `${siteUrl}/#profilepage`,
+      url: siteUrl,
+      name: `${profile.name} — ${profile.role}`,
+      mainEntity: { "@id": personId },
+    },
+    {
+      "@type": "WebSite",
+      "@id": `${siteUrl}/#website`,
+      name: profile.name,
+      alternateName: `${profile.name} Portfolio`,
+      url: siteUrl,
+      publisher: { "@id": personId },
+    },
+  ],
 };
 
 export default function RootLayout({
@@ -125,11 +147,7 @@ export default function RootLayout({
       <body>
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
-        />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteJsonLd) }}
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
         <a href="#home" className="sr-only-skip">
           Skip to content
